@@ -1,0 +1,85 @@
+/* VOICE: 決算説明会の資料のように、1枚1メッセージで言い切る
+   IDEA: 投資家向け説明会のスライド。灰色の台紙に白い表とグラフ、右に要点
+   PICTURE: 各スライドのグラフ（横棒の比較、積み上げ）と青い丸の注記
+   COLOUR and TYPE: 濃紺・紫・桃の3色を段階で使い、強調は青い丸。Zen Kaku Gothic New
+   LAYOUT: 16:9のスライドを縦に並べる。左7割に図、右3割に要点。狭い画面では縦に積む */
+:root{color-scheme:light;--bg:#d9d9dc;--slide:#eeeef0;--card:#fff;--ink:#1a1a1a;--mut:#666;--line:#d0d0d4;
+--c1:#243b7a;--c2:#6f62a8;--c3:#a39bcc;--c4:#e2579b;--c5:#f2b8d3;--g:#c9c9cf;--badge:#1f3ad6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.deck{max-width:1180px;margin:0 auto;padding:24px max(3vw,16px) 56px;display:flex;flex-direction:column;gap:22px}
+.s{background:var(--slide);border-radius:4px;padding:18px 26px 14px;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;min-height:520px;display:flex;flex-direction:column}
+.lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#444}
+.lab span{border-left:4px solid #888;padding-left:8px}
+.logo{font-weight:900;letter-spacing:.02em;color:#333;font-size:13px}
+.logo i{display:inline-block;width:14px;height:3px;background:#333;margin-right:5px;vertical-align:middle;box-shadow:0 -5px 0 #333}
+.s h2{font-size:clamp(19px,2.4vw,24px);font-weight:900;margin:14px 0 12px;line-height:1.35;text-wrap:balance}
+.body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:14px;flex:1}
+@media(max-width:760px){.body{grid-template-columns:1fr}.s{min-height:0}}
+.pane{background:var(--card);padding:16px 18px;position:relative}
+.pts{background:var(--card);padding:16px 16px;font-size:14px}
+.pts ul{margin:0;padding-left:1.1em}.pts li{margin-bottom:10px}
+.foot{font-size:11px;color:#777;margin-top:8px;display:flex;justify-content:space-between}
+.unit{font-size:12px;color:#555;margin-bottom:6px}
+.badge{position:absolute;right:16px;top:10px;width:84px;height:84px;border-radius:50%;background:var(--badge);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1.15;text-align:center;font-size:12px}
+.badge b{font-size:20px}
+.cover{justify-content:center;align-items:center;text-align:center;background:#e9e9ec}
+.cover h1{font-size:clamp(26px,4vw,40px);font-weight:900;margin:0 0 10px;line-height:1.3}
+.cover p{margin:4px 0;font-size:17px;font-weight:700}
+.cover .logo{position:absolute;right:26px;top:20px;font-size:20px}
+.sum{background:var(--card);margin:20px auto 0;padding:28px 36px;max-width:860px;width:100%}
+.sum li{font-size:18px;font-weight:700;margin:14px 0;list-style:none;position:relative;padding-left:26px}
+.sum li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;background:#aaa}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:12px;color:#555;font-weight:700;text-align:right;padding:8px 8px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td{padding:9px 8px;border-bottom:1px solid #ececf0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{text-align:left;font-weight:700}
+td.hl,th.hl{background:#e8ecf8}
+.up{color:var(--badge);font-weight:900}.dn{color:#c2185b;font-weight:900}
+.bars{display:grid;grid-template-columns:11.5em 1fr 1fr;gap:6px 14px;align-items:center;font-size:13px}
+.bars .h{font-size:12px;color:#555;font-weight:700}
+.bar{display:flex;align-items:center;gap:6px}
+.bar i{display:block;height:18px}
+.bar span{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}}
+.fb{padding:12px;color:#fff;font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:4px;justify-content:center;text-align:center;min-height:110px;position:relative}
+.fb small{font-weight:400;font-size:12px;opacity:.9}
+.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.eq{border:1px solid var(--line);padding:12px 14px;font-size:14px}
+.eq h3{margin:0 0 6px;font-size:14px}
+.eq p{margin:4px 0}.eq b{font-size:17px;font-variant-numeric:tabular-nums}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.act div{background:var(--card);padding:16px 18px;border-top:5px solid var(--c1)}
+.act div:nth-child(2){border-top-color:var(--c4)}
+.act h3{margin:0 0 8px;font-size:16px}
+.act ul{margin:0;padding-left:1.1em}.act li{margin-bottom:8px}
+
+/* ---- ここから追加（No.19 にない図の部品） ---- */
+.back{max-width:1180px;margin:0 auto;padding:14px max(3vw,16px) 0;font-size:13px}
+.back a{color:#333}
+.foot .ref{display:block;color:#888}
+.hbars{display:grid;grid-template-columns:minmax(6em,11.5em) 1fr;gap:6px 12px;align-items:center;font-size:13px}
+.hbars .nm{font-weight:700;overflow-wrap:anywhere}
+.hbars .bar i{height:18px}
+.stack{display:flex;height:22px;width:100%;overflow:hidden}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#444;margin:4px 0 10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px;background:var(--lc)}
+.heat{border-collapse:collapse;font-size:12px}
+.heat td,.heat th{padding:6px 6px;text-align:center;border:2px solid #fff;white-space:nowrap}
+.heat th{font-weight:700;color:#555;font-size:11px;text-align:center}
+.heat td:first-child,.heat th:first-child{text-align:left;font-weight:700;background:none;color:var(--ink)}
+.svgc{width:100%;height:auto;display:block}
+.svgc text{font:12px "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;fill:#333}
+.scroll{overflow-x:auto;max-width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.kpi{background:var(--card);padding:10px 12px;border-top:4px solid var(--c1)}
+.kpi small{display:block;font-size:12px;color:#555}.kpi b{font-size:20px;font-variant-numeric:tabular-nums}
+td.l,th.l{text-align:left}
+td.n{font-weight:400}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:9px;background:#eee;color:#333;font-weight:700}
+.tag.a{background:var(--c1);color:#fff}.tag.b{background:var(--c3);color:#fff}.tag.c{background:var(--g);color:#333}
+.tag.up{background:#e8ecf8;color:var(--badge)}.tag.dn{background:#fbe3ee;color:#c2185b}
+@media(max-width:760px){.badge{width:68px;height:68px;font-size:11px;right:10px}.badge b{font-size:16px}.s{padding:14px 14px 12px}.sum{padding:18px 16px}.sum li{font-size:16px}.cover .logo{position:static;margin-bottom:10px}}

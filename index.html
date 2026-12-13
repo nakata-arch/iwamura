@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>経営データ利活用</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common/style.css">
+<style>
+.toc{max-width:1180px;margin:0 auto;padding:24px max(3vw,16px) 56px}
+.toc .s{min-height:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.filters button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border:1px solid #bbb;border-radius:16px;background:#fff;color:#333;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
+.card{display:block;background:#fff;padding:12px 14px;text-decoration:none;color:var(--ink);border-left:5px solid var(--c3)}
+.card:hover{background:#f6f7fb}
+.card .no{font-size:12px;color:#666;font-weight:700}
+.card .q{font-weight:900;font-size:15px;line-height:1.45;margin:2px 0 6px}
+.card .meta{font-size:12px;color:#555}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.links a{background:#fff;padding:12px 16px;font-weight:900;color:var(--ink);text-decoration:none;border-top:5px solid var(--c4)}
+.count{font-size:13px;color:#555;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:8px}
+.step{background:#fff;padding:12px 14px;border-top:5px solid var(--c3);font-size:13px;line-height:1.6}
+.step.now{border-top-color:var(--c1)}
+.step b{display:block;font-size:15px;margin-bottom:2px}
+.step .st{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:10px;background:#eee;color:#555;margin-bottom:4px}
+.step.now .st{background:var(--c1);color:#fff}
+</style>
+</head>
+<body><div style="position:fixed;left:0;bottom:0;z-index:9999;background:#e0232b;color:#fff;font:700 12px/1.4 sans-serif;padding:4px 12px;border-top-right-radius:6px">見本（想定データ）。数字と取引先名は実在しません</div>
+<div class="toc">
+<section class="s">
+<div class="lab"><span>目次</span><div class="logo"><i></i>中田キカク</div></div>
+<h2>経営データ利活用　株式会社オフセット岩村様</h2>
+<p style="margin:0;font-size:14px">数字はすべて見本データ（想定）です。社名・数字は実在しません。2026年12月　想定版v0.3</p>
+<div class="links"><a href="monthly.html">月次短信（毎月見る資料）</a><a href="データシート_1〜3層_v0_3.xlsx">データシート（1〜3層、Excel）</a></div>
+<div style="margin-top:18px;font-weight:700">経営データ利活用は、3つの段階で進めます</div>
+<div class="steps">
+<div class="step now"><span class="st">今回できたもの</span><b>① データの洗い出しと目録</b>データシートの「データカタログ」シートに、元のシステム・中身・品質の決まり・使う分析レポートを、シートごとにまとめました。決まりに合わない行は、計算式で数えます。</div>
+<div class="step"><span class="st">今後の段階</span><b>② クラウドの置き場</b>MISなどのデータを、毎日自動で1か所に入れます。今は、出したデータを手でデータシートに貼ります。</div>
+<div class="step"><span class="st">今後の段階</span><b>③ データの管理体制</b>シートごとに管理する人を決めます。その人が、決まりに合わない行を毎月確かめて直します。担当者は、要件定義で御社に決めていただきます。</div>
+</div>
+<div style="margin-top:18px;font-weight:700">目的で絞り込む</div>
+<div class="filters" id="pf"></div>
+<div style="margin-top:10px;font-weight:700">切り口で絞り込む</div>
+<div class="filters" id="of"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+</section>
+</div>
+<script src="common/meta.js"></script>
+<script>
+(function(){
+  const PURPOSES = ["売上を伸ばす","利益率を高める","コストを下げる","資金繰りを良くする","伸ばす商品を決める","時間を生む","お客様に提案する","新商品をつくる"];
+  const OBJS = ['商品','顧客','業種','機械・工程','外注・協力会社','見積','掛け合わせ'];
+  const objOf = m => m.obj.includes('×') ? '掛け合わせ' : m.obj;
+  const st = { p: new URLSearchParams(location.search).get('p') || '', o: '' };
+  const pad = n => String(n).padStart(2, '0');
+  function btns(el, list, key){ el.innerHTML = ['すべて', ...list].map(x => '<button type="button" data-v="' + (x === 'すべて' ? '' : x) + '">' + x + '</button>').join(''); el.onclick = e => { const b = e.target.closest('button'); if (!b) return; st[key] = b.dataset.v; draw() } }
+  btns(document.getElementById('pf'), PURPOSES, 'p'); btns(document.getElementById('of'), OBJS, 'o');
+  function draw(){
+    document.querySelectorAll('#pf button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.p));
+    document.querySelectorAll('#of button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.o));
+    const list = IW.META.filter(m => (!st.p || m.purpose.split('・').includes(st.p)) && (!st.o || objOf(m) === st.o));
+    document.getElementById('count').textContent = list.length + '本';
+    document.getElementById('grid').innerHTML = list.map(m => '<a class="card" href="reports/report_No' + pad(m.no) + '.html"><div class="no">No.' + m.no + '　' + m.obj + '／' + m.calc + '</div><div class="q">' + m.q + '</div><div class="meta">目的：' + m.purpose + '<br>使う場面：' + m.use + '</div></a>').join('');
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

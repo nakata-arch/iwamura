@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>月次短信</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common/style.css">
+<style>
+.ctrl{max-width:1180px;margin:0 auto;padding:10px max(3vw,16px) 0;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;font-size:13px}
+.ctrl label{display:flex;flex-direction:column;gap:2px;font-weight:700}
+.ctrl select,.ctrl input{font:inherit;padding:4px 6px;border:1px solid #bbb;border-radius:3px;background:#fff;width:9em}
+.ctrl details{flex-basis:100%}
+.ctrl .row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+</style>
+</head>
+<body><div style="position:fixed;left:0;bottom:0;z-index:9999;background:#e0232b;color:#fff;font:700 12px/1.4 sans-serif;padding:4px 12px;border-top-right-radius:6px">見本（想定データ）。数字と取引先名は実在しません</div>
+<nav class="back"><a href="index.html">← 75本の目次へ</a></nav>
+<div class="ctrl">
+<label>月を選ぶ<select id="month"></select></label>
+<details><summary>年間目標を入れる（御社が決める値。入れないときは「仮」の値）</summary>
+<div class="row">
+<label>決算期の始まりの月<input id="t_fyStart" type="number" min="1" max="12"></label>
+<label>加工高（万円）<input id="t_add" type="number" step="100"></label>
+<label>商品の売上（万円）<input id="t_segGoods" type="number" step="100"></label>
+<label>タイベック製品の売上（万円）<input id="t_tyvek" type="number" step="100"></label>
+<label>ノベルティの売上（万円）<input id="t_novelty" type="number" step="100"></label>
+</div></details>
+</div>
+<div class="deck" id="deck"></div>
+<script src="common/data.js"></script>
+<script src="common/kpi.js"></script>
+<script src="common/meta.js"></script>
+<script src="common/deck.js"></script>
+<script src="calc/product.js"></script>
+<script src="view/product.js"></script>
+<script src="calc/customer.js"></script>
+<script src="view/customer.js"></script>
+<script src="calc/industry.js"></script>
+<script src="view/industry.js"></script>
+<script src="calc/machine.js"></script>
+<script src="view/machine.js"></script>
+<script src="calc/partner.js"></script>
+<script src="view/partner.js"></script>
+<script src="calc/quote.js"></script>
+<script src="view/quote.js"></script>
+<script src="common/monthly.js"></script>
+<script>
+(function(){
+  const P = IW.getP(), M = IW.monthly, keys = ['fyStart','add','segGoods','tyvek','novelty'];
+  const sel = document.getElementById('month');
+  const ms = M.months(P);
+  const q = new URLSearchParams(location.search).get('m');
+  ms.slice().reverse().forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = (+m.slice(0,4)) + '年' + (+m.slice(5,7)) + '月'; sel.appendChild(o) });
+  sel.value = ms.includes(q) ? q : ms[ms.length - 1];
+  keys.forEach(k => { document.getElementById('t_' + k).value = M.DEFAULT_TARGETS[k] });
+  function draw(){
+    const targets = {}; keys.forEach(k => { const v = parseFloat(document.getElementById('t_' + k).value); if (isFinite(v)) targets[k] = v });
+    const r = M.monthlyCalc(P, sel.value, { targets });
+    document.getElementById('deck').innerHTML = M.monthlyView(r);
+    document.title = '月次短信 ' + r.label;
+    history.replaceState(null, '', '?m=' + sel.value);
+  }
+  sel.addEventListener('change', draw);
+  keys.forEach(k => document.getElementById('t_' + k).addEventListener('change', draw));
+  draw();
+})();
+</script>
+</body>
+</html>
