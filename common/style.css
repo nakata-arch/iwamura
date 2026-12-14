@@ -64,6 +64,8 @@ td.hl,th.hl{background:#e8ecf8}
 .hbars{display:grid;grid-template-columns:minmax(6em,11.5em) 1fr;gap:6px 12px;align-items:center;font-size:13px}
 .hbars .nm{font-weight:700;overflow-wrap:anywhere}
 .hbars .bar i{height:18px}
+/* 狭い画面では、横棒の右の数字を棒の下に回し、折り返してよい（ページ全体が横にはみ出さないため。2026-12-14） */
+@media(max-width:760px){.hbars .bar{flex-wrap:wrap;row-gap:2px}.hbars .bar span{white-space:normal}}
 .stack{display:flex;height:22px;width:100%;overflow:hidden}
 .stack i{display:block;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#444;margin:4px 0 10px}
