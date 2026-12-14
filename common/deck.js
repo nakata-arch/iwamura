@@ -26,7 +26,10 @@
   const HEX = ['#243b7a', '#6f62a8', '#a39bcc', '#e2579b', '#f2b8d3', '#c9c9cf'];
 
   // ---------- スライドの枠 ----------
-  const lab = t => `<div class="lab"><span>${t}</span><div class="logo"><i></i>中田キカク</div></div>`;
+  // ロゴの画像は brand/ に置く。reports/ と最上位のどちらから読んでも届くよう、deck.js を読んだ場所から道筋を出す
+  const LOGO_SRC = (typeof document !== 'undefined' && document.currentScript && document.currentScript.getAttribute('src') || 'common/deck.js').replace(/common\/deck\.js.*$/, 'brand/logo_large.png');
+  const logo = `<div class="logo"><img src="${LOGO_SRC}" alt="中田キカク"></div>`;
+  const lab = t => `<div class="lab"><span>${t}</span>${logo}</div>`;
   const foot = (n, t = '', ref = '') => `<div class="foot"><span>${t}${ref ? `<span class="ref">定義と元の数字は、データシートの「${ref}」シートを参照</span>` : ''}</span><span>${n}</span></div>`;
   const badge = (label, value) => `<div class="badge">${label}<b>${value}</b></div>`;
   const pts = items => `<div class="pts"><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
@@ -113,7 +116,7 @@
     else inner = `<div class="pane">${s.badge || ''}${s.pane}</div>`;
     return `<section class="s">${head}${inner}${foot(n, s.note || '', s.ref || '')}</section>`;
   }
-  const cover = (no, q, note, ver) => `<section class="s cover"><div class="logo"><i></i>中田キカク</div><h1>分析レポート No.${no}<br>${q}</h1><p>株式会社オフセット岩村様</p><p>2026年12月　${ver || '想定版v0.3'}</p><p style="font-size:13px;font-weight:400;color:#555;margin-top:24px">${note}</p></section>`;
+  const cover = (no, q, note, ver) => `<section class="s cover">${logo}<h1>分析レポート No.${no}<br>${q}</h1><p>株式会社オフセット岩村様</p><p>2026年12月　${ver || '想定版v0.3'}</p><p style="font-size:13px;font-weight:400;color:#555;margin-top:24px">${note}</p></section>`;
   const summary = (items, n, ref) => `<section class="s">${lab('エグゼクティブサマリー')}<ul class="sum">${items.map(x => `<li>${x}</li>`).join('')}</ul>${foot(n, '', ref || '')}</section>`;
 
   // ---------- 1本のレポートを組み立てる ----------
